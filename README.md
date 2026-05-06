@@ -42,15 +42,34 @@ projeto-testes/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml          # Pipeline CI/CD
+├── .python-version         # Versão Python usada no projeto
 └── README.md
 ```
 
 ---
 
+## Pré-requisitos
+
+- Python 3.12
+- Google Chrome instalado para os testes web locais
+
+### Ambiente virtual
+
+Execute na raiz do repositório:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+```
+
+Se usar `pyenv`, o arquivo `.python-version` já aponta para Python 3.12.
+
+---
+
 ## Automação de API — Petstore
 
-**Swagger:** `https://petstore.swagger.io/`
-
+**Swagger:** `https://petstore.swagger.io/`  
 **Base URL da API:** `https://petstore.swagger.io/v2`
 
 ### Cenários cobertos
@@ -65,6 +84,7 @@ projeto-testes/
 
 ```bash
 cd api-tests
+source ../.venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pytest
 ```
@@ -95,6 +115,7 @@ Utiliza o padrão **Page Object Model (POM)**: cada página da aplicação é re
 
 ```bash
 cd web-tests
+source ../.venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pytest
 ```
@@ -105,6 +126,7 @@ Para assistir o navegador localmente:
 
 ```bash
 cd web-tests
+source ../.venv/bin/activate
 HEADLESS=false python -m pytest
 ```
 
@@ -142,3 +164,4 @@ Após executar os testes, usar como prints:
 3. Demonstrar o padrão Page Object no SauceDemo.
 4. Rodar os testes ou abrir os relatórios HTML.
 5. Mostrar a pipeline executando API e Web automaticamente.
+

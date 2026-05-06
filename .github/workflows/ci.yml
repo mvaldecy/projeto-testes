@@ -17,7 +17,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version-file: .python-version
 
       - name: Install dependencies
         working-directory: api-tests
@@ -46,10 +46,17 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version-file: .python-version
 
       - name: Install Chrome
+        id: setup-chrome
         uses: browser-actions/setup-chrome@v1
+
+      - name: Show Chrome version
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          "$CHROME_BIN" --version
 
       - name: Install dependencies
         working-directory: web-tests
@@ -61,6 +68,7 @@ jobs:
         working-directory: web-tests
         env:
           HEADLESS: "true"
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: python -m pytest
 
       - name: Upload HTML report
@@ -69,3 +77,12 @@ jobs:
         with:
           name: web-test-report
           path: web-tests/report.html
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-test-screenshots
+          path: web-tests/screenshots
+          if-no-files-found: ignore
+
