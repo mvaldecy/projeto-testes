@@ -1,14 +1,12 @@
 import requests
 
-BASE_URL = "https://petstore.swagger.io/"
+BASE_URL = "https://petstore.swagger.io/v2"
 
 
 class PetstoreClient:
     def __init__(self):
         self.session = requests.Session()
         self.session.headers.update({"Content-Type": "application/json"})
-
-    # --- Pet ---
 
     def add_pet(self, payload: dict) -> requests.Response:
         return self.session.post(f"{BASE_URL}/pet", json=payload)
@@ -25,8 +23,6 @@ class PetstoreClient:
     def find_pets_by_status(self, status: str) -> requests.Response:
         return self.session.get(f"{BASE_URL}/pet/findByStatus", params={"status": status})
 
-    # --- Store ---
-
     def get_inventory(self) -> requests.Response:
         return self.session.get(f"{BASE_URL}/store/inventory")
 
@@ -39,7 +35,6 @@ class PetstoreClient:
     def delete_order(self, order_id: int) -> requests.Response:
         return self.session.delete(f"{BASE_URL}/store/order/{order_id}")
 
-    # --- User ---
 
     def create_user(self, payload: dict) -> requests.Response:
         return self.session.post(f"{BASE_URL}/user", json=payload)
