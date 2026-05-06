@@ -19,6 +19,7 @@ PET_PAYLOAD = {
 
 
 def test_add_pet(client):
+    """Pet: criar um pet com dados válidos."""
     response = client.add_pet(PET_PAYLOAD)
     assert response.status_code == 200
     data = response.json()
@@ -28,6 +29,7 @@ def test_add_pet(client):
 
 
 def test_get_pet(client):
+    """Pet: consultar pet criado pelo ID."""
     response = client.get_pet(PET_ID)
     assert response.status_code == 200
     data = response.json()
@@ -36,6 +38,7 @@ def test_get_pet(client):
 
 
 def test_update_pet(client):
+    """Pet: atualizar nome e status do pet."""
     updated = {**PET_PAYLOAD, "name": "Buddy Updated", "status": "pending"}
     response = client.update_pet(updated)
     assert response.status_code == 200
@@ -45,6 +48,7 @@ def test_update_pet(client):
 
 
 def test_find_pets_by_status(client):
+    """Pet: buscar pets pelo status available."""
     response = client.find_pets_by_status("available")
     assert response.status_code == 200
     pets = response.json()
@@ -53,6 +57,7 @@ def test_find_pets_by_status(client):
 
 
 def test_delete_pet(client):
+    """Pet: deletar pet e validar que não é mais encontrado."""
     response = client.delete_pet(PET_ID)
     assert response.status_code == 200
 

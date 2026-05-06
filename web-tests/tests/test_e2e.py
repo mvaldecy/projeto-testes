@@ -1,4 +1,3 @@
-import pytest
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from pages.checkout_page import CartPage, CheckoutStepOnePage, CheckoutStepTwoPage, CheckoutCompletePage
@@ -8,7 +7,7 @@ PASSWORD = "secret_sauce"
 
 
 def test_full_purchase_flow(driver):
-    """E2E: login → add products → cart → checkout → confirmation."""
+    """E2E: login, carrinho, checkout e confirmação da compra."""
     login = LoginPage(driver)
     login.open()
     login.login(VALID_USER, PASSWORD)
@@ -38,7 +37,7 @@ def test_full_purchase_flow(driver):
 
 
 def test_login_with_invalid_credentials(fresh_driver):
-    """Validates error message on failed login attempt."""
+    """Login: validar mensagem de erro com credenciais inválidas."""
     login = LoginPage(fresh_driver)
     login.open()
     login.login("invalid_user", "wrong_password")

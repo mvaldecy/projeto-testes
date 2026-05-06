@@ -11,6 +11,7 @@ ORDER_ID = 10
 
 
 def test_get_inventory(client):
+    """Store: consultar inventário da loja."""
     response = client.get_inventory()
     assert response.status_code == 200
     data = response.json()
@@ -18,6 +19,7 @@ def test_get_inventory(client):
 
 
 def test_place_order(client):
+    """Store: criar pedido com dados válidos."""
     payload = {
         "id": ORDER_ID,
         "petId": 1,
@@ -34,6 +36,7 @@ def test_place_order(client):
 
 
 def test_get_order(client):
+    """Store: consultar pedido criado pelo ID."""
     response = client.get_order(ORDER_ID)
     assert response.status_code == 200
     data = response.json()
@@ -41,6 +44,7 @@ def test_get_order(client):
 
 
 def test_delete_order(client):
+    """Store: deletar pedido e validar que não é mais encontrado."""
     response = client.delete_order(ORDER_ID)
     assert response.status_code == 200
 
