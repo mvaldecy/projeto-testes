@@ -11,7 +11,7 @@ Automação de testes cobrindo a API Petstore e o sistema web SauceDemo, com pip
 | Linguagem | Python 3.12 |
 | Testes | pytest |
 | API | requests |
-| Web | Selenium 4 + webdriver-manager |
+| Web | Selenium 4 |
 | Relatórios | pytest-html |
 | CI | GitHub Actions |
 
@@ -49,7 +49,9 @@ projeto-testes/
 
 ## Automação de API — Petstore
 
-**URL:** `https://petstore.swagger.io/` · **API base path:** `/v2`
+**Swagger:** `https://petstore.swagger.io/`
+
+**Base URL da API:** `https://petstore.swagger.io/v2`
 
 ### Cenários cobertos
 
@@ -63,8 +65,8 @@ projeto-testes/
 
 ```bash
 cd api-tests
-pip install -r requirements.txt
-pytest
+python -m pip install -r requirements.txt
+python -m pytest
 ```
 
 O relatório HTML é gerado em `api-tests/report.html`.
@@ -93,11 +95,18 @@ Utiliza o padrão **Page Object Model (POM)**: cada página da aplicação é re
 
 ```bash
 cd web-tests
-pip install -r requirements.txt
-pytest
+python -m pip install -r requirements.txt
+python -m pytest
 ```
 
 O relatório HTML é gerado em `web-tests/report.html`.
+
+Para assistir o navegador localmente:
+
+```bash
+cd web-tests
+HEADLESS=false python -m pytest
+```
 
 ---
 
@@ -112,3 +121,24 @@ A pipeline é executada automaticamente em todo `push` e `pull request`, rodando
 ```
 
 Os relatórios HTML ficam disponíveis como artefatos na aba **Actions** do repositório.
+
+---
+
+## Evidências para apresentação
+
+Após executar os testes, usar como prints:
+
+- Terminal com `python -m pytest` em `api-tests/`
+- Terminal com `python -m pytest` em `web-tests/`
+- Relatórios `api-tests/report.html` e `web-tests/report.html`
+- Execução da pipeline na aba **Actions** do GitHub
+
+---
+
+## Roteiro rápido de apresentação
+
+1. Mostrar a organização em dois projetos dentro do mesmo repositório.
+2. Explicar o cliente HTTP reutilizável da Petstore.
+3. Demonstrar o padrão Page Object no SauceDemo.
+4. Rodar os testes ou abrir os relatórios HTML.
+5. Mostrar a pipeline executando API e Web automaticamente.

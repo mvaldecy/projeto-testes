@@ -17,13 +17,13 @@ class InventoryPage:
         return self.wait.until(EC.visibility_of_element_located(self._TITLE)).text
 
     def add_first_items_to_cart(self, count: int = 2):
-        buttons = self.wait.until(EC.presence_of_all_elements_located(self._ITEM_BTN))
-        for btn in buttons[:count]:
-            btn.click()
+        for index in range(count):
+            buttons = self.wait.until(lambda driver: driver.find_elements(*self._ITEM_BTN))
+            self.wait.until(EC.element_to_be_clickable(buttons[index])).click()
 
     def get_cart_count(self) -> int:
         badge = self.wait.until(EC.visibility_of_element_located(self._CART_BADGE))
         return int(badge.text)
 
     def go_to_cart(self):
-        self.driver.find_element(*self._CART_LINK).click()
+        self.wait.until(EC.element_to_be_clickable(self._CART_LINK)).click()

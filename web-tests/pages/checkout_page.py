@@ -13,10 +13,12 @@ class CartPage:
         self.wait = WebDriverWait(driver, 10)
 
     def get_title(self) -> str:
-        return self.wait.until(EC.visibility_of_element_located(self._TITLE)).text
+        self.wait.until(EC.text_to_be_present_in_element(self._TITLE, "Your Cart"))
+        return self.driver.find_element(*self._TITLE).text
 
     def get_item_count(self) -> int:
-        return len(self.driver.find_elements(*self._CART_ITEMS))
+        items = self.wait.until(EC.presence_of_all_elements_located(self._CART_ITEMS))
+        return len(items)
 
     def proceed_to_checkout(self):
         self.wait.until(EC.element_to_be_clickable(self._CHECKOUT_BTN)).click()
@@ -33,10 +35,13 @@ class CheckoutStepOnePage:
         self.wait = WebDriverWait(driver, 10)
 
     def fill_info(self, first_name: str, last_name: str, postal_code: str):
-        self.wait.until(EC.visibility_of_element_located(self._FIRST_NAME)).send_keys(first_name)
-        self.driver.find_element(*self._LAST_NAME).send_keys(last_name)
-        self.driver.find_element(*self._POSTAL_CODE).send_keys(postal_code)
-        self.driver.find_element(*self._CONTINUE_BTN).click()
+        first_name_field = self.wait.until(EC.visibility_of_element_located(self._FIRST_NAME))
+        last_name_field = self.wait.until(EC.visibility_of_element_located(self._LAST_NAME))
+        postal_code_field = self.wait.until(EC.visibility_of_element_located(self._POSTAL_CODE))
+        first_name_field.send_keys(first_name)
+        last_name_field.send_keys(last_name)
+        postal_code_field.send_keys(postal_code)
+        self.wait.until(EC.element_to_be_clickable(self._CONTINUE_BTN)).click()
 
 
 class CheckoutStepTwoPage:
@@ -49,10 +54,11 @@ class CheckoutStepTwoPage:
         self.wait = WebDriverWait(driver, 10)
 
     def get_title(self) -> str:
-        return self.wait.until(EC.visibility_of_element_located(self._TITLE)).text
+        self.wait.until(EC.text_to_be_present_in_element(self._TITLE, "Checkout: Overview"))
+        return self.driver.find_element(*self._TITLE).text
 
     def get_total(self) -> str:
-        return self.driver.find_element(*self._SUMMARY_TOTAL).text
+        return self.wait.until(EC.visibility_of_element_located(self._SUMMARY_TOTAL)).text
 
     def finish(self):
         self.wait.until(EC.element_to_be_clickable(self._FINISH_BTN)).click()
