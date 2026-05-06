@@ -49,7 +49,7 @@ projeto-testes/
 
 ## Automação de API — Petstore
 
-**Base URL:** `https://petstore.swagger.io/v2`
+**URL:** `https://petstore.swagger.io/` · **API base path:** `/v2`
 
 ### Cenários cobertos
 
