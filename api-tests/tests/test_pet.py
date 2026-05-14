@@ -27,7 +27,7 @@ def test_add_pet(client):
     assert data["name"] == "Buddy"
     assert data["status"] == "available"
 
-
+# ignore
 def test_get_pet(client):
     """Pet: consultar pet criado pelo ID."""
     response = client.get_pet(PET_ID)
